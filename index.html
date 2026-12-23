@@ -8,64 +8,71 @@
 <meta property="og:title" content="One Colour, One Job | E-Learning Challenge #577">
 <meta property="og:description" content="Start your first 3D print, then paint the panel so every colour has a job.">
 <style>
-:root{--aqua:#85CED1;--ink:#213435;--teal:#436769;--paper:#F5FBFB;--line:#CEEBED}
+:root{--aqua:#85CED1;--ink:#213435;--shade:#436769;--pale:#E0F3F3;--soft:#B6E2E3;--line:#CEEBED;--paper:#F5FBFB}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
-main{max-width:720px;margin:0 auto;padding:20px 14px 40px}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);line-height:1.45}
+main{max-width:940px;margin:0 auto;padding:14px 14px 40px}
 .kicker{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
-h1{font-size:clamp(26px,6vw,40px);line-height:1.1;margin:4px 0 12px}
-h2{font-size:22px;margin-bottom:6px}
-#steps{display:flex;gap:5px;list-style:none;margin-bottom:18px}
-#steps li{flex:1;font-size:11px;font-weight:700;text-align:center;border-top:6px solid var(--line);padding-top:4px}
-#steps li.done{border-color:var(--teal)}#steps li.now{border-color:var(--aqua)}
+h1{font-size:clamp(24px,5vw,32px);line-height:1.1;margin:2px 0 8px}
+h2{font-size:21px;margin-bottom:4px}
 button{font:inherit;color:var(--ink);cursor:pointer;touch-action:manipulation}
 button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.cta{background:var(--aqua);border:2px solid var(--ink);border-radius:12px;padding:11px 24px;font-weight:700;margin-top:16px}
-.coach{background:#fff;border:1px solid var(--line);border-radius:14px 14px 14px 2px;padding:12px 14px;margin:10px 0}
-.panel{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-top:12px}
-.head{padding:12px 16px;font-weight:700;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px;padding:12px}
-.t{grid-column:span 2;min-height:62px;border-radius:12px;border:2px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:700;padding:4px;transition:background .25s,border-color .25s,transform .1s}
+#steps{display:flex;gap:5px;margin-bottom:14px;overflow-x:auto;padding:2px}
+#steps button{flex:1 0 auto;background:none;border:0;border-top:6px solid var(--line);padding:6px 8px;font-size:13px;font-weight:700}
+#steps button:hover{border-color:var(--soft)}
+#steps button[aria-current="step"]{border-color:var(--ink);background:var(--pale)}
+.cta{background:var(--aqua);border:2px solid var(--ink);border-radius:12px;padding:10px 22px;font-weight:700;margin:12px 8px 0 0}
+.cta.alt{background:#fff}
+.lead{margin:2px 0 8px}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:14px;align-items:start}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.head{padding:10px 16px;font-weight:700;display:flex;justify-content:space-between;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;padding:10px}
+.t{grid-column:span 2;min-height:56px;border-radius:12px;border:2px solid var(--line);background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:700;padding:4px;transition:background .25s,color .25s}
 .half{grid-column:span 3}
-div.t{font-weight:400;border-style:dashed;background:var(--paper);min-height:54px}
-button.t:active{transform:scale(.97)}
-/* colour roles */
-.s-solid{background:var(--aqua)!important;border:3px solid var(--ink)!important;box-shadow:0 5px 0 var(--ink);font-size:16px!important}
-.s-light{background:#E0F3F3!important;border-color:#85CED1!important}
-.s-stripe{background:repeating-linear-gradient(45deg,#E7F5F6 0 7px,#B6E2E3 7px 14px)!important;border-color:#436769!important}
-.s-ring{background:#fff!important;border-color:var(--teal)!important;border-radius:40px!important;box-shadow:inset 0 0 0 1px var(--teal)}
-.s-plain{background:#fff!important;border-color:#CEEBED!important}
-.s-ring.sel{background:var(--teal)!important;color:#fff}
+div.t{font-weight:400;border-style:dashed;min-height:50px}
+.t.sel{outline:4px solid var(--ink);outline-offset:-1px}
 .sym{margin-right:5px}
-/* screen 1 */
-.max .panel{background:#CEEBED}
-.max .head,.max .t{background:var(--aqua);border:2px solid var(--aqua)}
-.max .t.sel{box-shadow:inset 0 0 0 2px #64999B}
+.c-aqua{background:var(--aqua);border-color:var(--aqua)}
+.c-pale{background:var(--pale);border-color:var(--pale)}
+.c-soft{background:var(--soft);border-color:var(--soft)}
+.c-dark{background:var(--shade);border-color:var(--shade);color:#fff}
+.c-deep{background:var(--ink);border-color:var(--ink);color:#fff}
+.max .panel{background:var(--line)}
+.max .head,.max .t{background:var(--aqua);border-color:var(--aqua)}
 .max .sym{display:none}
-.bar{display:flex;justify-content:space-between;font-weight:700;font-variant-numeric:tabular-nums;margin-top:10px}
-.msg{min-height:24px;margin-top:10px;font-weight:700}
-.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:11px 14px;margin-top:8px}
-.opt.yes{border-color:var(--teal);background:#CEEBED}.opt.yes::before{content:"✓ "}.opt.no{border:2px dashed var(--ink)}.opt.no::before{content:"✕ "}
-.paint{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line);font-weight:700}
-.sw{width:38px;height:38px;border-radius:10px;border:2px solid;margin-left:6px}
-.sw.s-solid{box-shadow:none}
+.bar{display:flex;gap:24px;font-weight:700;font-variant-numeric:tabular-nums;margin:6px 0}
+.msg{min-height:22px;margin-top:8px;font-weight:700}
+#side{text-align:center}
+#side:not(:empty){background:#fff;border:2px solid var(--aqua);border-radius:16px;padding:10px}
+#side svg{width:110px;height:140px;display:block;margin:0 auto}
+#print{animation:build 2.4s steps(14) both}
+@keyframes build{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+#side .cta{margin:8px 0 0;width:100%}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--soft);border-radius:12px;padding:11px 14px;margin-top:8px}
+.opt.yes{border-color:var(--ink);background:var(--line)}.opt.yes::before{content:"✓ "}
+.opt.no{border:2px dashed var(--ink)}.opt.no::before{content:"✕ "}
+.studio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.paint{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid var(--line);font-weight:700}
+.sw{width:36px;height:36px;border-radius:10px;border-width:2px;border-style:solid;margin-left:5px}
 .sw[aria-pressed="true"]{outline:3px solid var(--ink);outline-offset:2px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:13px}
-.legend i{display:inline-block;width:16px;height:16px;border:2px solid;border-radius:5px;vertical-align:-3px;margin-right:6px;box-shadow:none}
-.bed{height:120px;display:flex;flex-direction:column-reverse;align-items:center;margin:14px 0 4px;border-bottom:6px solid var(--ink)}
-.bed span{height:6px;background:var(--aqua);border-bottom:1px solid var(--teal);animation:lay .35s both}
-@keyframes lay{from{opacity:0;transform:scaleX(0)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-footer{border-top:1px solid var(--line);margin-top:30px;padding-top:14px;font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin:6px 0}
+.key i{display:inline-block;width:16px;height:16px;border-radius:5px;border:2px solid;vertical-align:-3px;margin-right:5px}
+.hints{margin:6px 0 0 18px}
+footer{border-top:1px solid var(--line);margin-top:28px;padding-top:12px;font-size:14px}
 footer a{color:var(--ink);font-weight:700;margin-right:14px}
+@media(max-width:700px){.stage,.studio{grid-template-columns:minmax(0,1fr)}
+#side:not(:empty){position:fixed;right:10px;bottom:10px;width:170px;z-index:2;box-shadow:0 6px 24px #21343555}
+#side svg{width:80px;height:102px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <main>
 <p class="kicker">Your first 3D print · Mini course</p>
 <h1>One Colour, One Job</h1>
-<ol id="steps" aria-label="Progress"></ol>
-<section id="view" aria-live="polite"></section>
+<nav id="steps" aria-label="Screens"></nav>
+<section id="view"></section>
 <footer>
 <p>Made by Saurabh Saini for the Articulate E-Learning Challenge #577. Follow for more:</p>
 <p><a href="https://www.linkedin.com/in/iamsaurabhsaini" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/createwithsaurabh" target="_blank" rel="noopener">Instagram</a><a href="https://iamsaurabhsaini.com" target="_blank" rel="noopener">Portfolio</a></p>
@@ -73,80 +80,99 @@ footer a{color:var(--ink);font-weight:700;margin-right:14px}
 </main>
 <script>
 const $=id=>document.getElementById(id);
-const names=["Mission","Try","Reflect","Paint","Retry","Apply","Wrap"];
-let step=0,times=[],timer;
-const roles={start:"solid",preview:"light",pause:"stripe",fil:"ring",tool:"plain"};
+const names=["Mission","Try","Reflect","Paint","Retry","Ideal","Wrap"];
+const shades={aqua:"Aqua Splash",pale:"Pale tint",soft:"Soft tint",dark:"Dark shade",deep:"Deepest shade"};
+const groups=[
+{k:"start",n:"Start print",why:"the main action needs the strongest contrast"},
+{k:"pause",n:"Pause",why:"a caution should be noticed, just below Start"},
+{k:"fil",n:"PLA and PETG",why:"a choice to make should look clearly tappable"},
+{k:"preview",n:"Preview",why:"an optional look can sit a step back"},
+{k:"tool",n:"Settings and Calibrate",why:"rarely used tools should stay quiet"}];
+const ideal={start:"deep",pause:"dark",fil:"aqua",preview:"soft",tool:"pale"};
+let paint={},step=0,times=[],timer;
+const complete=p=>groups.every(g=>p[g.k])&&new Set(Object.values(p)).size===5;
 /* one fixed layout for every screen */
 const tiles=[["Model","Keychain"],["Time","42 min"],["Layer","0.20 mm"],["Nozzle","220 °C"],["Bed","60 °C"],["Plate","Textured"],
 {n:"PLA",r:"fil",s:"○",half:1},{n:"PETG",r:"fil",s:"○",half:1},
 {n:"Preview",r:"preview",s:"◉"},{n:"Start print",r:"start",s:"▶"},{n:"Pause",r:"pause",s:"❚❚"},
 {n:"Settings",r:"tool",s:"⚙",half:1},{n:"Calibrate",r:"tool",s:"⌖",half:1}];
-function panel(mode,paint){
+function panel(mode,p){
   return '<div class="'+mode+'"><div class="panel"><div class="head"><span>Printer control</span><span>Ready</span></div><div class="grid">'+tiles.map(t=>{
     if(Array.isArray(t))return '<div class="t">'+t[0]+'<strong>'+t[1]+'</strong></div>';
-    const st=paint?paint[t.r]:roles[t.r];
-    return '<button type="button" class="t'+(t.half?" half":"")+(mode!=="max"&&st?" s-"+st:"")+'" data-r="'+t.r+'" data-n="'+t.n+'"><span><span class="sym" aria-hidden="true">'+t.s+'</span>'+t.n+'</span></button>';
+    return '<button type="button" class="t'+(t.half?" half":"")+(mode!=="max"&&p[t.r]?" c-"+p[t.r]:"")+'" data-r="'+t.r+'" data-n="'+t.n+'"><span><span class="sym" aria-hidden="true">'+t.s+'</span>'+t.n+'</span></button>';
   }).join("")+'</div></div></div>';
 }
 const view=$("view");
-const next=(label)=>'<button class="cta" id="go">'+label+'</button>';
-const onNext=()=>$("go").onclick=()=>{step++;render()};
-function task(mode,fil,idx){
-  view.innerHTML='<h2>'+(idx?"Retry: same panel, your colours explained":"Try it: start the print")+'</h2><div class="coach">Choose <strong>'+fil+'</strong>, then press <strong>Start print</strong>.</div><div class="bar"><span id="clock">0.0 s</span><span id="miss">Wrong taps: 0</span></div>'+panel(mode)+
-  (idx?'<div class="legend"><span><i class="s-solid"></i>Main action</span><span><i class="s-ring"></i>Choose one</span><span><i class="s-light"></i>Look first</span><span><i class="s-stripe"></i>Stop or wait</span><span><i class="s-plain"></i>Tools</span><span>Dashed = information</span></div>':"")+'<p class="msg" id="msg" role="status"></p><div id="after"></div>';
-  let picked=false,miss=0,done=false;const t0=performance.now();
-  clearInterval(timer);timer=setInterval(()=>$("clock")&&($("clock").textContent=((performance.now()-t0)/1000).toFixed(1)+" s"),100);
+const btn=(id,label,alt)=>'<button type="button" class="cta'+(alt?" alt":"")+'" id="'+id+'">'+label+'</button>';
+const go=(id,n)=>$(id).onclick=()=>show(n);
+const key=()=>'<div class="key">'+Object.entries(shades).map(([k,v])=>'<span><i class="c-'+k+'"></i>'+v+'</span>').join("")+'</div>';
+const keychain='<svg viewBox="0 0 110 140" aria-hidden="true"><g id="print"><circle cx="55" cy="24" r="17" fill="none" stroke="#436769" stroke-width="7"/><rect x="14" y="40" width="82" height="92" rx="24" fill="#85CED1"/><circle cx="55" cy="56" r="7" fill="#fff"/><text x="55" y="103" text-anchor="middle" font-size="30" font-weight="800" fill="#213435">3D</text></g></svg>';
+/* a playable panel */
+function play(o){
+  view.innerHTML='<h2>'+o.title+'</h2><p class="lead">'+o.lead+' Choose <strong>'+o.fil+'</strong>, then press <strong>Start print</strong>.</p><div class="bar"><span id="clock">0.0 s</span><span id="miss">Wrong taps: 0</span></div><div class="stage"><div>'+panel(o.mode,o.p)+'<p class="msg" id="msg" role="status"></p>'+(o.extra||"")+'</div><aside id="side" aria-live="polite"></aside></div>';
+  let picked=false,miss=0,done=false,t0=performance.now();
+  timer=setInterval(()=>{$("clock").textContent=((performance.now()-t0)/1000).toFixed(1)+" s"},100);
   view.querySelectorAll(".grid>*").forEach(el=>el.onclick=()=>{
     if(done)return;const n=el.dataset.n;
-    if(n===fil){picked=true;el.classList.add("sel");el.setAttribute("aria-pressed","true");el.querySelector(".sym").textContent="✓";$("msg").textContent=fil+" selected. Now start the print."}
+    if(n===o.fil){picked=true;el.classList.add("sel");el.setAttribute("aria-pressed","true");el.querySelector(".sym").textContent="✓";$("msg").textContent=o.fil+" selected. Now start the print."}
     else if(n==="Start print"&&picked){
-      done=true;clearInterval(timer);const s=(performance.now()-t0)/1000;times[idx]=s;$("clock").textContent=s.toFixed(1)+" s";
-      $("msg").textContent="Printing! Watch your keychain build up.";
-      $("after").innerHTML='<div class="bed" aria-hidden="true">'+[44,58,66,70,70,66,58,44,22,30,30,22].map((w,i)=>'<span style="width:'+w*2+'px;animation-delay:'+i*.12+'s"></span>').join("")+'</div>'+next(idx?"Use it in your own course":"Why was that harder than it looked?");onNext();
+      done=true;clearInterval(timer);const s=(performance.now()-t0)/1000;if(o.slot!==undefined)times[o.slot]=s;$("clock").textContent=s.toFixed(1)+" s";
+      $("msg").textContent="Print started.";
+      $("side").innerHTML='<strong>Watch your keychain print</strong>'+keychain+btn("go",o.label);go("go",o.to);
     }else{miss++;$("miss").textContent="Wrong taps: "+miss;$("msg").textContent=n==="Start print"?"Choose the filament first.":n?"Not that one.":"That is information, not a button."}
   });
 }
-function quiz(title,intro,opts,label){
-  view.innerHTML='<h2>'+title+'</h2><div class="coach">'+intro+'</div>'+opts.map((o,i)=>'<button type="button" class="opt" data-i="'+i+'">'+o[0]+'</button>').join("")+'<p class="msg" id="msg" role="status"></p><div id="after"></div>';
+function reflect(){
+  const opts=[["There were too few buttons.",0,"Look at how many things were competing for your eye."],["Everything had the same colour, so nothing stood out.",1,"When all is highlighted, nothing is."],["Aqua Splash is a bad colour.",0,"The colour is fine. The way it was used is the problem."]];
+  view.innerHTML='<h2>Reflect: what got in your way on the first screen?</h2><p class="lead"><em>Pick one answer.</em></p>'+opts.map((o,i)=>'<button type="button" class="opt" data-i="'+i+'">'+o[0]+'</button>').join("")+'<p class="msg" id="msg" role="status"></p><div id="after"></div>';
   view.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
     const o=opts[b.dataset.i];b.classList.add(o[1]?"yes":"no");$("msg").textContent=(o[1]?"Yes. ":"Not quite. ")+o[2];
-    if(o[1]&&!$("go")){$("after").innerHTML=next(label);onNext()}
+    if(o[1]){$("after").innerHTML=btn("go","Fix it yourself");go("go",3)}
   });
 }
 function studio(){
-  const paint={},styles=["plain","stripe","solid","ring","light"],label={solid:"Solid aqua",light:"Light aqua",stripe:"Striped aqua",ring:"Deep shade ring",plain:"Plain white"};
-  const groups=[["start","Start print","the one main action"],["fil","PLA and PETG","a choice"],["preview","Preview","a safe second look"],["pause","Pause","a caution"],["tool","Settings and Calibrate","rarely used tools"]];
-  view.innerHTML='<h2>Paint it: give each colour a job</h2><div class="coach">You are the designer now. Pick one look for each group. The panel changes as you paint.</div>'+groups.map(g=>'<div class="paint"><span>'+g[1]+'</span><span role="group" aria-label="'+g[1]+'">'+styles.map(s=>'<button type="button" class="sw s-'+s+'" data-g="'+g[0]+'" data-s="'+s+'" aria-label="'+label[s]+'" title="'+label[s]+'" aria-pressed="false"></button>').join("")+'</span></div>').join("")+'<div id="live">'+panel("one",paint).replace(/ s-\w+(?=")/g,"")+'</div><button class="cta" id="check">Check my colours</button><p class="msg" id="msg" role="status"></p><div id="after"></div>';
-  const draw=()=>{view.querySelectorAll("#live button").forEach(b=>{b.className=b.className.replace(/ s-\w+/g,"")+(paint[b.dataset.r]?" s-"+paint[b.dataset.r]:"")})};
-  draw();
+  view.innerHTML='<h2>Paint it: one shade per button type</h2><p class="lead">Give each of the five groups its own shade. There is more than one good answer.</p>'+key()+'<div class="studio"><div>'+groups.map(g=>'<div class="paint"><span>'+g.n+'</span><span role="group" aria-label="'+g.n+'">'+Object.keys(shades).map(k=>'<button type="button" class="sw c-'+k+'" data-g="'+g.k+'" data-s="'+k+'" aria-label="'+shades[k]+'" title="'+shades[k]+'" aria-pressed="'+(paint[g.k]===k)+'"></button>').join("")+'</span></div>').join("")+btn("check","Check my colours")+btn("see","Try the ideal screen",1)+'<p class="msg" id="msg" role="status"></p><ul class="hints" id="hints"></ul><div id="after"></div></div><div id="live">'+panel("one",paint)+'</div></div>';
+  go("see",5);
   view.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{
-    paint[b.dataset.g]=b.dataset.s;b.parentNode.querySelectorAll(".sw").forEach(x=>x.setAttribute("aria-pressed",x===b));draw();
+    paint[b.dataset.g]=b.dataset.s;b.parentNode.querySelectorAll(".sw").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    $("live").innerHTML=panel("one",paint);$("msg").textContent="";$("hints").innerHTML="";$("after").innerHTML="";
   });
   $("check").onclick=()=>{
-    const wrong=groups.filter(g=>paint[g[0]]!==roles[g[0]]);
-    $("msg").textContent=wrong.length?(5-wrong.length)+" of 5 match. Think again about "+wrong[0][1]+": it is "+wrong[0][2]+".":"All 5 match. The strongest colour now sits on the main action.";
-    if(!$("go")){$("after").innerHTML=next(wrong.length?"Show me the suggested colours":"Test the new panel");onNext()}
+    const open=groups.filter(g=>!paint[g.k]);
+    const reused=Object.keys(shades).map(k=>[k,groups.filter(g=>paint[g.k]===k)]).filter(x=>x[1].length>1);
+    $("hints").innerHTML="";$("after").innerHTML="";
+    if(reused.length){
+      $("msg").textContent=reused.map(([k,gs])=>shades[k]+" is used "+gs.length+" times: "+gs.map(g=>g.n).join(", ")+".").join(" ");
+      $("hints").innerHTML=reused.flatMap(x=>x[1]).map(g=>'<li>Hint: try <strong>'+shades[ideal[g.k]]+'</strong> for '+g.n+', because '+g.why+'.</li>').join("");
+    }else if(open.length)$("msg").textContent="Still to paint: "+open.map(g=>g.n).join(", ")+".";
+    else{$("msg").textContent="Your palette works: every button type has its own shade.";$("after").innerHTML=btn("go","Test my colours");go("go",4)}
   };
 }
-function wrap(){
-  view.innerHTML='<h2>Wrap up</h2><p>Flip between the two panels. Nothing moved; only the colour changed.</p><button class="cta" id="flip" aria-pressed="false">Show aqua everywhere</button><div id="live">'+panel("one")+'</div><p class="coach">Your time: <strong>'+times[0].toFixed(1)+' s</strong> first, <strong>'+times[1].toFixed(1)+' s</strong> after. Some of that is memory, because the layout stayed the same.</p><ul style="margin-left:20px"><li>One strongest colour for one main action.</li><li>Same job, same look, on every slide.</li><li>Keep information quiet.</li><li>Add a shape or symbol, so colour is not the only cue.</li></ul><button class="cta" id="again">Play again</button>';
-  let max=false;
-  $("flip").onclick=()=>{max=!max;$("live").innerHTML=panel(max?"max":"one");$("flip").textContent=max?"Show one job per colour":"Show aqua everywhere";$("flip").setAttribute("aria-pressed",max)};
-  $("again").onclick=()=>{step=0;times=[];render()};
+function idealScreen(){
+  play({title:"Ideal: one job per shade",lead:"The darker the shade, the more important the button.",mode:"one",p:ideal,fil:"PLA",label:"Wrap up",to:6,
+    extra:'<ul class="hints">'+groups.map(g=>'<li><strong>'+shades[ideal[g.k]]+'</strong> for '+g.n+': '+g.why+'.</li>').join("")+'</ul><p>Dashed boxes are information, so they stay uncoloured.</p>'});
 }
-function render(){
-  clearInterval(timer);
-  $("steps").innerHTML=names.map((n,i)=>'<li class="'+(i<step?"done":i===step?"now":"")+'">'+n+'</li>').join("");
-  if(step===0){view.innerHTML='<h2>Your mission</h2><div class="coach">A friend needs a keychain today, and you have never used this printer. Get the print started.</div><p>By the end you will be able to:</p><ul style="margin-left:20px"><li>Spot why one colour everywhere slows people down.</li><li>Give each colour one job on a screen.</li><li>Apply the rule to your own course.</li></ul>'+next("Accept the mission");onNext()}
-  else if(step===1)task("max","PLA",0);
-  else if(step===2)quiz("Reflect: what got in your way?","Think about what your eyes did on that screen.",[["There were too few buttons.",0,"Look at how many things were competing for your eye."],["Everything had the same colour, so nothing stood out.",1,"When all is highlighted, nothing is."],["Aqua Splash is a bad colour.",0,"The colour is fine. The way it was used is the problem."]],"Fix it yourself");
-  else if(step===3)studio();
-  else if(step===4)task("one","PETG",1);
-  else if(step===5)quiz("Apply: your own quiz slide","A slide has a title, a course logo and a <strong>Submit answer</strong> button. Which one gets the solid aqua?",[["The slide title",0,"A title is read, not clicked."],["The course logo",0,"A logo is decoration here."],["The Submit answer button",1,"It is the main action, so it gets the strongest colour."]],"See before and after");
+function wrap(){
+  const t=times[0]!==undefined&&times[1]!==undefined?'<p class="lead">Your time: <strong>'+times[0].toFixed(1)+' s</strong> first, <strong>'+times[1].toFixed(1)+' s</strong> on retry. Some of that is memory, because the layout stayed the same.</p>':"";
+  view.innerHTML='<h2>Wrap up</h2><p>Flip between the two panels. Nothing moves; only the colour changes.</p>'+btn("flip","Show aqua everywhere",1)+'<div id="live" style="margin-top:10px">'+panel("one",ideal)+'</div>'+t+'<ul class="hints"><li>Strongest shade for the main action.</li><li>One shade for one type of button.</li><li>Keep information quiet.</li><li>Add a symbol, so colour is not the only cue.</li></ul>'+btn("again","Play again");
+  let max=false;
+  $("flip").onclick=()=>{max=!max;$("live").innerHTML=panel(max?"max":"one",ideal);$("flip").textContent=max?"Show one job per shade":"Show aqua everywhere"};
+  $("again").onclick=()=>{paint={};times=[];show(0)};
+}
+function show(n){
+  step=n;clearInterval(timer);
+  $("steps").innerHTML=names.map((x,i)=>'<button type="button" data-i="'+i+'"'+(i===n?' aria-current="step"':"")+'>'+x+'</button>').join("");
+  $("steps").querySelectorAll("button").forEach(b=>b.onclick=()=>show(+b.dataset.i));
+  if(n===0){view.innerHTML='<h2>Your mission</h2><p class="lead">A friend needs a keychain today, and you have never used this printer. Get the print started.</p><p>By the end you will be able to:</p><ul class="hints"><li>Spot why one colour everywhere slows people down.</li><li>Give each type of button its own shade.</li><li>Use darker shades for more important actions.</li></ul>'+btn("go","Accept the mission");go("go",1)}
+  else if(n===1)play({title:"Try it: aqua everywhere",lead:"",mode:"max",p:{},fil:"PLA",label:"Why was that hard?",to:2,slot:0});
+  else if(n===2)reflect();
+  else if(n===3)studio();
+  else if(n===4){const mine=complete(paint);play({title:mine?"Retry: your colours":"Retry: suggested colours",lead:mine?"Same panel, painted by you.":"Paint all five groups to test your own palette.",mode:"one",p:mine?paint:ideal,fil:"PETG",label:"See the ideal screen",to:5,slot:1})}
+  else if(n===5)idealScreen();
   else wrap();
   window.scrollTo(0,0);
 }
-render();
+show(0);
 </script>
 </body>
 </html>
