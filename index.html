@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Colour, One Job | E-Learning Challenge #577</title>
+<meta name="description" content="A short course starter on your first 3D print. Find the Start button twice and see what one accent colour can do.">
+<meta property="og:title" content="One Colour, One Job | E-Learning Challenge #577">
+<meta property="og:description" content="Aqua everywhere, then aqua with one job. Time yourself on both.">
+<style>
+:root{--aqua:#85CED1;--ink:#12343B;--paper:#F6F8F8;--line:#D5DEDF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+main{max-width:760px;margin:0 auto;padding:24px 16px 40px}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.1;margin:6px 0 12px}
+h2{font-size:22px;margin-bottom:6px}
+section{display:none}section.on{display:block}
+button{font:inherit;color:var(--ink);cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.cta{background:var(--aqua);border:2px solid var(--ink);border-radius:12px;padding:12px 26px;font-weight:700;margin-top:18px}
+.bar{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:14px 0;font-weight:700;font-variant-numeric:tabular-nums}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.head{padding:14px 16px;font-weight:700;display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}
+.tile{min-height:76px;border-radius:12px;padding:8px;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:600;background:#fff}
+div.tile{font-weight:400;flex-direction:column}
+/* round 1: aqua on everything */
+.max .head,.max .tile{background:var(--aqua);border-color:var(--aqua)}
+.max .panel{background:#D4EEEF}
+.max .tile.sel{box-shadow:inset 0 0 0 2px #6DBEC2}
+/* round 2: aqua only on what can be clicked */
+.one button.tile{background:var(--aqua);border:2px solid var(--aqua)}
+.one div.tile{border-style:dashed;background:var(--paper)}
+.one button.tile.sel{background:#fff;border:3px solid var(--ink);box-shadow:inset 0 -8px 0 var(--aqua)}
+.one button.tile.sel::before{content:"✓\00a0"}
+#msg{min-height:26px;margin-top:10px;font-weight:600}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.score{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+.score b{display:block;font-size:34px;font-variant-numeric:tabular-nums}
+.take{border-left:6px solid var(--aqua);background:#fff;padding:14px 16px;border-radius:8px;font-size:18px;font-weight:700}
+ul{margin:10px 0 0 20px}
+footer{border-top:1px solid var(--line);margin-top:32px;padding-top:16px;font-size:14px}
+footer a{color:var(--ink);font-weight:700;margin-right:14px;display:inline-block}
+@media(max-width:480px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<p class="kicker">Your first 3D print · Course starter</p>
+<h1>One Colour, One Job</h1>
+
+<section id="intro" class="on">
+<p>You are about to start your first 3D print. You will do the same two steps on two screens:</p>
+<ul><li>Choose the filament.</li><li>Press <strong>Start print</strong>.</li></ul>
+<p style="margin-top:10px">Both screens use Pantone's 2027 Colour of the Year, Aqua Splash. A timer runs on each.</p>
+<button class="cta" id="begin">Start screen 1</button>
+</section>
+
+<section id="play">
+<h2 id="title"></h2>
+<p id="task"></p>
+<div class="bar"><span id="clock">0.0 s</span><span id="wrong">Wrong taps: 0</span></div>
+<div id="stage"><div class="panel"><div class="head"><span>Printer control</span><span>Ready</span></div><div class="grid" id="grid"></div></div></div>
+<p id="msg" role="status" aria-live="polite"></p>
+<button class="cta" id="next" hidden></button>
+</section>
+
+<section id="result">
+<h2>Your two screens</h2>
+<div class="scores">
+<div class="score">Aqua everywhere<b id="t1"></b><span id="w1"></span></div>
+<div class="score">Aqua with one job<b id="t2"></b><span id="w2"></span></div>
+</div>
+<p id="verdict"></p>
+<p style="margin:8px 0 14px">A second try is often quicker from practice alone, so also ask yourself which screen told you where to tap.</p>
+<p class="take">Give your accent colour one job.</p>
+<p style="margin-top:16px">On screen 2, aqua meant "you can tap this". To do the same in your course:</p>
+<ul>
+<li>Pick one job for the accent: navigation, selection or highlighting.</li>
+<li>Keep information that can't be clicked neutral.</li>
+<li>Use dark text on aqua. White text on it is hard to read.</li>
+<li>Add a tick or outline, so colour is not the only cue.</li>
+</ul>
+<button class="cta" id="again">Try again</button>
+</section>
+
+<footer>
+<p>Made by Saurabh Saini for the Articulate E-Learning Challenge #577. Follow for more:</p>
+<p><a href="https://www.linkedin.com/in/iamsaurabhsaini" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.instagram.com/createwithsaurabh" target="_blank" rel="noopener">Instagram</a><a href="https://iamsaurabhsaini.com" target="_blank" rel="noopener">Portfolio</a></p>
+</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const info=[["Nozzle","220 °C"],["Bed","60 °C"],["Time","42 min"],["Layer","0.20 mm"],["Model","Keychain"],["Plate","Textured"]];
+const acts=["Preview","Pause","Settings","Calibrate"];
+const rounds=[{cls:"max",title:"Screen 1: aqua everywhere",fil:"PLA"},{cls:"one",title:"Screen 2: aqua with one job",fil:"PETG"}];
+let r=0,start=0,timer=null,wrong=0,picked=false,res=[];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function show(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("on",s.id===id))}
+function load(){
+  const q=rounds[r];wrong=0;picked=false;
+  $("title").textContent=q.title;
+  $("task").innerHTML="Choose <strong>"+q.fil+"</strong>, then press <strong>Start print</strong>.";
+  $("stage").className=q.cls;$("msg").textContent="";$("next").hidden=true;$("wrong").textContent="Wrong taps: 0";
+  const items=[...info.map(([a,b])=>({a,b})),...["PLA","PETG"].map(f=>({btn:f,fil:true})),...acts.map(n=>({btn:n})),{btn:"Start print",go:true}];
+  const g=$("grid");g.innerHTML="";
+  shuffle(items).forEach(it=>{
+    const el=document.createElement(it.btn?"button":"div");el.className="tile";
+    if(it.btn){el.textContent=it.btn;el.type="button";if(it.fil)el.setAttribute("aria-pressed","false")}
+    else el.innerHTML="<span>"+it.a+"</span><strong>"+it.b+"</strong>";
+    el.addEventListener("click",()=>tap(it,el));g.appendChild(el);
+  });
+  start=performance.now();clearInterval(timer);
+  timer=setInterval(()=>$("clock").textContent=((performance.now()-start)/1000).toFixed(1)+" s",100);
+}
+function miss(text){wrong++;$("wrong").textContent="Wrong taps: "+wrong;$("msg").textContent=text}
+function tap(it,el){
+  if(!$("next").hidden)return;
+  const q=rounds[r];
+  if(it.fil&&it.btn===q.fil){picked=true;el.classList.add("sel");el.setAttribute("aria-pressed","true");$("msg").textContent=q.fil+" selected. Now start the print."}
+  else if(it.go&&picked){
+    clearInterval(timer);const t=(performance.now()-start)/1000;res[r]={t,wrong};
+    $("clock").textContent=t.toFixed(1)+" s";$("msg").textContent="Print started.";
+    $("next").textContent=r?"See the result":"Start screen 2";$("next").hidden=false;
+  }
+  else if(it.go)miss("Choose the filament first.");
+  else miss(it.btn?"Not that one.":"That's information, not a button.");
+}
+function finish(){
+  const [a,b]=res;
+  $("t1").textContent=a.t.toFixed(1)+" s";$("t2").textContent=b.t.toFixed(1)+" s";
+  $("w1").textContent="Wrong taps: "+a.wrong;$("w2").textContent="Wrong taps: "+b.wrong;
+  const d=a.t-b.t;
+  $("verdict").textContent=Math.abs(d)<0.05?"Both screens took you the same time.":"Screen 2 was "+Math.abs(d).toFixed(1)+" s "+(d>0?"faster.":"slower.");
+  show("result");
+}
+$("begin").onclick=()=>{r=0;show("play");load()};
+$("next").onclick=()=>{if(r===0){r=1;load()}else finish()};
+$("again").onclick=()=>{res=[];r=0;show("play");load()};
+</script>
+</body>
+</html>
